@@ -1,0 +1,6 @@
+services:
+  sudoku_app:
+    build: .
+    ports:
+      - "5000:5000"
+    container_name: sudoku_container

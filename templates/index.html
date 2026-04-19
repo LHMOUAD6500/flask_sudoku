@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sudoku Pro</title>
+
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+            background: #f4f4f4;
+        }
+
+        table {
+            margin: auto;
+            border-collapse: collapse;
+            border: 3px solid black;
+        }
+
+        td {
+            border: 1px solid #555;
+        }
+
+        input {
+            width: 45px;
+            height: 45px;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        tr:nth-child(3n) td {
+            border-bottom: 3px solid black;
+        }
+
+        td:nth-child(3n) {
+            border-right: 3px solid black;
+        }
+
+        button, select {
+            padding: 10px;
+            margin: 5px;
+            font-size: 16px;
+            border-radius: 8px;
+        }
+
+        .error {
+            background-color: #ffb3b3;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Sudoku ID102 🧩</h1>
+
+<h3>{{ message }}</h3>
+
+<h3 id="timer">00:00</h3>
+
+<form method="POST">
+
+<table>
+    {% for i in range(9) %}
+    <tr>
+        {% for j in range(9) %}
+        <td>
+            <input type="text"
+                   name="cell{{i}}{{j}}"
+                   maxlength="1"
+                   value="{{ board[i][j] if board[i][j] != 0 else '' }}"
+                   class="{% if (i,j) in errors %}error{% endif %}"
+                   oninput="this.value=this.value.replace(/[^1-9]/g,'')">
+        </td>
+        {% endfor %}
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+
+<select name="level">
+    <option value="easy">Easy</option>
+    <option value="medium" selected>Medium</option>
+    <option value="hard">Hard</option>
+</select>
+
+<br>
+
+<button type="submit" name="generate">🎲 Generate</button>
+<button type="submit" name="solve">Solve 🤖</button>
+<button type="submit" name="check">Check ✅</button>
+<button type="submit" name="reset">Reset 🔄</button>
+
+</form>
+
+<script>
+let seconds = 0;
+setInterval(() => {
+    seconds++;
+    let m = String(Math.floor(seconds / 60)).padStart(2, '0');
+    let s = String(seconds % 60).padStart(2, '0');
+    document.getElementById("timer").innerText = m + ":" + s;
+}, 1000);
+</script>
+
+</body>
+</html>
